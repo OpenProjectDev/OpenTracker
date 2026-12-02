@@ -1,0 +1,180 @@
+name: opentracker
+description: "OpenTracker: a judgement-free personal measurement and tracking app"
+# The following line prevents the package from being accidentally published to
+# pub.dev using `flutter pub publish`. This is preferred for private packages.
+publish_to: 'none' # Remove this line if you wish to publish to pub.dev
+
+# The following defines the version and build number for your application.
+# A version number is three numbers separated by dots, like 1.2.43
+# followed by an optional build number separated by a +.
+# Both the version and the builder number may be overridden in flutter
+# build by specifying --build-name and --build-number, respectively.
+# In Android, build-name is used as versionName while build-number used as versionCode.
+# Read more about Android versioning at https://developer.android.com/studio/publish/versioning
+# In iOS, build-name is used as CFBundleShortVersionString while build-number is used as CFBundleVersion.
+# Read more about iOS versioning at
+# https://developer.apple.com/library/archive/documentation/General/Reference/InfoPlistKeyReference/Articles/CoreFoundationKeys.html
+# In Windows, build-name is used as the major, minor, and patch parts
+# of the product and file versions while build-number is used as the build suffix.
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.13.2
+
+# Dependencies specify other packages that your package needs in order to work.
+# To automatically upgrade your package dependencies to the latest versions
+# consider running `flutter pub upgrade --major-versions`. Alternatively,
+# dependencies can be manually updated by changing the version numbers below to
+# the latest version available on pub.dev. To see which dependencies have newer
+# versions available, run `flutter pub outdated`.
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+
+  # The following adds the Cupertino Icons font to your application.
+  # Use with the CupertinoIcons class for iOS style icons.
+  cupertino_icons: ^1.0.8
+
+  provider: ^6.1.5+1
+  sqflite: ^2.4.1
+  path_provider: ^2.1.5
+  path: ^1.9.0
+  uuid: ^4.5.1
+  intl: ^0.20.2
+  shared_preferences: ^2.3.3
+  shamsi_date: ^1.1.1
+  file_picker: ^13.1.0
+  local_auth: ^3.0.2
+  # Backups as Excel (as OpenFinances writes them). It needs archive ^3.
+  excel: ^4.0.6
+  # A saved backup's notice can share the file (OpenFinances's Share).
+  share_plus: ^13.3.1
+  # About's links and email (OpenFinances's): opens another app, so the app
+  # itself needs no INTERNET permission.
+  url_launcher: ^6.3.3
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  sqflite_common_ffi: ^2.3.4+4
+
+  # The "flutter_lints" package below contains a set of recommended lints to
+  # encourage good coding practices. The lint set provided by the package is
+  # activated in the `analysis_options.yaml` file located at the root of your
+  # package. See that file for information about deactivating specific lint
+  # rules and activating additional ones.
+  flutter_lints: ^6.0.0
+
+# For information on the generic Dart part of this file, see the
+# following page: https://dart.dev/tools/pub/pubspec
+
+# The following section is specific to Flutter packages.
+flutter:
+
+  # The following line ensures that the Material Icons font is
+  # included with your application, so that you can use the icons in
+  # the material Icons class.
+  uses-material-design: true
+  generate: true   # enables gen-l10n on build
+
+  assets:
+    # The app's license and the fonts' (shown among the open-source
+    # licenses).
+    - LICENSE
+    - assets/fonts/manrope/OFL.txt
+    - assets/fonts/shabnam/LICENSE.txt
+    - assets/fonts/digits/Vazirmatn-OFL.txt
+    - assets/icons/
+    # The mark on its plate, for the branding screen (brand.md).
+    - assets/brand/opentracker-mark-v2-1024.png
+
+  fonts:
+    # Persian app font: Shabnam (SIL Open Font License 1.1,
+    # assets/fonts/shabnam/LICENSE.txt), as OpenFinances ships it. Light is
+    # the default weight (Flutter's w400 too).
+    - family: Shabnam
+      fonts:
+        - asset: assets/fonts/shabnam/Shabnam-Light.ttf
+          weight: 300
+        - asset: assets/fonts/shabnam/Shabnam-Light.ttf
+          weight: 400
+        - asset: assets/fonts/shabnam/Shabnam-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/shabnam/Shabnam-Bold.ttf
+          weight: 600
+        - asset: assets/fonts/shabnam/Shabnam-Bold.ttf
+          weight: 700
+        - asset: assets/fonts/shabnam/Shabnam-Bold.ttf
+          weight: 800
+        - asset: assets/fonts/shabnam/Shabnam-Bold.ttf
+          weight: 900
+    # English app font: Manrope (SIL Open Font License 1.1,
+    # assets/fonts/manrope/OFL.txt), cut at its own weights: each Flutter
+    # weight is Manrope's of the same number (w900: 800, its heaviest), but
+    # w400, the default, is its Light. Also the wordmark's font (w600).
+    - family: Manrope
+      fonts:
+        - asset: assets/fonts/manrope/Manrope-300.ttf
+          weight: 300
+        - asset: assets/fonts/manrope/Manrope-300.ttf
+          weight: 400
+        - asset: assets/fonts/manrope/Manrope-500.ttf
+          weight: 500
+        - asset: assets/fonts/manrope/Manrope-600.ttf
+          weight: 600
+        - asset: assets/fonts/manrope/Manrope-700.ttf
+          weight: 700
+        - asset: assets/fonts/manrope/Manrope-800.ttf
+          weight: 800
+        - asset: assets/fonts/manrope/Manrope-800.ttf
+          weight: 900
+    # The digit fonts: only digits and the separators next to them (so they
+    # go FIRST in a text's font list), tabular figures baked in, each one
+    # step lighter than the letters beside them (a weight's digits are at
+    # its number - 100; w400's, ExtraLight 200). From OpenFinances; licenses:
+    # assets/fonts/digits/Vazirmatn-OFL.txt and assets/fonts/manrope/OFL.txt.
+    - family: ManropeNum
+      fonts:
+        - asset: assets/fonts/digits/ManropeNum-200.ttf
+          weight: 300
+        - asset: assets/fonts/digits/ManropeNum-200.ttf
+          weight: 400
+        - asset: assets/fonts/digits/ManropeNum-300.ttf
+          weight: 500
+        - asset: assets/fonts/digits/ManropeNum-400.ttf
+          weight: 600
+        - asset: assets/fonts/digits/ManropeNum-500.ttf
+          weight: 700
+        - asset: assets/fonts/digits/ManropeNum-600.ttf
+          weight: 800
+        - asset: assets/fonts/digits/ManropeNum-700.ttf
+          weight: 900
+    - family: VazirNum
+      fonts:
+        - asset: assets/fonts/digits/VazirNum-200.ttf
+          weight: 300
+        - asset: assets/fonts/digits/VazirNum-200.ttf
+          weight: 400
+        - asset: assets/fonts/digits/VazirNum-300.ttf
+          weight: 500
+        - asset: assets/fonts/digits/VazirNum-400.ttf
+          weight: 600
+        - asset: assets/fonts/digits/VazirNum-500.ttf
+          weight: 700
+        - asset: assets/fonts/digits/VazirNum-600.ttf
+          weight: 800
+        - asset: assets/fonts/digits/VazirNum-700.ttf
+          weight: 900
+    # Icons: Flaticon UIcons (free with credit; assets/fonts/uicons/
+    # LICENSE.txt). tool/gen_uicons.py writes the app's glyphs from them.
+    - family: UIconsSR
+      fonts:
+        - asset: assets/fonts/uicons/uicons-solid-rounded.ttf
+    - family: UIconsBR
+      fonts:
+        - asset: assets/fonts/uicons/uicons-bold-rounded.ttf
+    - family: UIconsBrands
+      fonts:
+        - asset: assets/fonts/uicons/uicons-brands.ttf

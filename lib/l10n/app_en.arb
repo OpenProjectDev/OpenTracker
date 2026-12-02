@@ -1,0 +1,663 @@
+{
+  "@@locale": "en",
+  "home": "Home",
+  "statistics": "Statistics",
+  "trackers": "Trackers",
+  "journal": "Journal",
+  "newNote": "New note",
+  "deleteAttachment": "Delete attachment",
+  "toolNumbered": "Numbered list",
+  "toolHeader": "Header",
+  "toolTime": "Time stamp",
+  "toolErase": "Erase line",
+  "closeKeyboard": "Close keyboard",
+  "toolCheckbox": "Checkbox",
+  "toolList": "Dotted list",
+  "noteWhen": "When",
+  "tplCustom": "Custom",
+  "tplSleep": "Sleep",
+  "tplSleepQuality": "Quality",
+  "tplWater": "Water",
+  "tplWaterAmount": "Amount",
+  "tplWeight": "Weight",
+  "tplWorkout": "Workout",
+  "tplWorkoutType": "Type",
+  "tplStrength": "Strength",
+  "tplCardio": "Cardio",
+  "tplStretching": "Stretching",
+  "tplMood": "Mood",
+  "tplMoodLevel": "Level",
+  "tplMood1": "Very low",
+  "tplMood2": "Low",
+  "tplMood3": "Neutral",
+  "tplMood4": "High",
+  "tplMood5": "Very high",
+  "tplTeeth": "Teeth care",
+  "tplDone": "Done",
+  "settings": "Settings",
+  "addEntry": "New entry",
+  "addTracker": "New tracker",
+  "backAgainToExit": "Press back again to exit",
+  "edit": "Edit",
+  "close": "Close",
+  "noteLabel": "Note",
+  "cancel": "Cancel",
+  "delete": "Delete",
+  "save": "Save",
+  "undo": "Undo",
+  "pickDate": "Pick a date",
+  "today": "Today",
+  "colorPickerTitle": "Color picker",
+  "colorPickerTabMain": "Main",
+  "colorPickerTabCustom": "Custom",
+  "hexLabel": "HEX code",
+  "invalidHexCode": "Invalid HEX code",
+  "persian": "Persian",
+  "english": "English",
+  "sectionPersonalization": "Personalization",
+  "sectionData": "Data",
+  "system": "System",
+  "light": "Light",
+  "dark": "Dark",
+  "themeColors": "Theme color",
+  "calendarJalali": "Shamsi",
+  "calendarGregorian": "Gregorian",
+  "dateOrderDmy": "D/M/Y",
+  "dateOrderMdy": "M/D/Y",
+  "dateOrderYmd": "Y/M/D",
+  "haptics": "Vibration",
+  "keepFolds": "Keep folds",
+  "keepPlace": "Keep place",
+  "backup": "Backup",
+  "restore": "Restore",
+  "backupNameReset": "Default name",
+  "share": "Share",
+  "backupSubject": "OpenTracker backup",
+  "backupSavedIn": "Backup saved in {folder}",
+  "@backupSavedIn": {
+    "placeholders": {
+      "folder": {
+        "type": "String"
+      }
+    }
+  },
+  "backupFolderReset": "Save to Download",
+  "androidBackup": "Allow Android to back up my data",
+  "showTutorials": "Tutorials",
+  "androidBackupAbout": "About Android backup",
+  "androidBackupInfo": "Your data remains encrypted with your screen lock, so Google can't read it. Set up a new Android phone with the same Google account and your old screen lock, and your data can be restored there",
+  "opening": "Opening",
+  "backupSaved": "Backup saved",
+  "backupError": "Backup failed: {error}",
+  "@backupError": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "restoreChoiceMessage": "The app already has data. What should happen to it?",
+  "restoreDeleteCurrent": "Delete current",
+  "restoreBackUpThenDelete": "Back up, then delete",
+  "restoreMerge": "Merge data",
+  "restoreDone": "Restored",
+  "restoreError": "Restore failed, nothing changed: {error}",
+  "@restoreError": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "notABackup": "This file isn't a backup",
+  "openBackup": "Open",
+  "loggedCount": "{count} logged",
+  "@loggedCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "pinToHome": "Pin to Home",
+  "deleteTracker": "Delete tracker",
+  "deleteTrackerMessage": "{name} and everything logged in it are deleted",
+  "@deleteTrackerMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "biometricLock": "Biometric lock",
+  "deviceNoBiometry": "This device doesn't support biometrics",
+  "biometricEnableReason": "Authenticate to turn on the app lock",
+  "biometricDisableReason": "Authenticate to turn off the app lock",
+  "authFailed": "Authentication failed",
+  "biomNotAvailable": "The sensor is not available",
+  "biomNotEnrolled": "No fingerprint or face is enrolled",
+  "passcodeNotSet": "No screen lock is set, PIN or pattern",
+  "lockedOut": "Too many failed attempts, try again later",
+  "permanentlyLockedOut": "Locked, use your PIN or pattern",
+  "authUnavailable": "Authentication is unavailable",
+  "unlockReason": "Authenticate to open the app",
+  "yes": "Yes",
+  "no": "No",
+  "hours": "Hours",
+  "minutes": "Minutes",
+  "running": "Running",
+  "newOption": "New option",
+  "add": "Add",
+  "saveChanges": "Save changes",
+  "deleteEntry": "Delete entry",
+  "deleteEntryMessage": "This entry is removed for good",
+  "entryDeleted": "Entry deleted",
+  "trackerGone": "This tracker no longer exists",
+  "start": "Start",
+  "stop": "Stop",
+  "paused": "Paused",
+  "pauseTimer": "Pause",
+  "resumeTimer": "Carry on",
+  "timerDone": "Done",
+  "discardTimer": "Discard this timer",
+  "discardTimerMessage": "The time so far isn't kept",
+  "settingsHome": "Home",
+  "sectionThisPeriod": "This period",
+  "sectionInsights": "Insights",
+  "streak": "Streak",
+  "successRate": "Success rate",
+  "goalBetween": "{min} to {max} per period",
+  "@goalBetween": {
+    "placeholders": {
+      "min": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "goalAtLeast": "At least {min} per period",
+  "@goalAtLeast": {
+    "placeholders": {
+      "min": {
+        "type": "String"
+      }
+    }
+  },
+  "goalAtMost": "At most {max} per period",
+  "@goalAtMost": {
+    "placeholders": {
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "takenOf": "{taken} of {expected}",
+  "@takenOf": {
+    "placeholders": {
+      "taken": {
+        "type": "String"
+      },
+      "expected": {
+        "type": "String"
+      }
+    }
+  },
+  "nextDue": "Next due {date}",
+  "@nextDue": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "nothingDueYet": "Nothing due yet",
+  "nothingMoreScheduled": "Nothing more scheduled",
+  "noEntriesYet": "No entries yet",
+  "notEnoughData": "Not enough data",
+  "hoursValue": "{n} h",
+  "@hoursValue": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "sectionNow": "Now",
+  "sectionDueToday": "Due today",
+  "sectionDoneToday": "Done today",
+  "sectionRunning": "Running",
+  "sectionQuickLog": "Quick log",
+  "sectionToday": "Today",
+  "nothingLoggedToday": "Nothing logged yet today",
+  "entryLogged": "{name} logged",
+  "@entryLogged": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "takenAt": "Yes at {time}",
+  "@takenAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "noAt": "No at {time}",
+  "@noAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "newTracker": "New tracker",
+  "editTracker": "Edit tracker",
+  "trackerName": "Name",
+  "color": "Color",
+  "sectionModules": "Modules",
+  "sectionPresets": "Presets",
+  "moduleNumber": "Number",
+  "moduleDuration": "Duration",
+  "moduleYesNo": "Yes or no",
+  "moduleText": "Text",
+  "moduleChoice": "Choice",
+  "moduleFlag": "Flag",
+  "removeModule": "Remove module",
+  "unit": "Unit",
+  "required": "Required",
+  "allowNewOptions": "New options while logging",
+  "alwaysShown": "Always shown",
+  "whenModule": "When {name} is",
+  "@whenModule": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "totalCount": "Entries",
+  "totalTime": "Time",
+  "totalNumber": "A number",
+  "aggLatest": "Latest",
+  "aggSum": "Sum",
+  "aggAverage": "Average",
+  "aggMin": "Lowest",
+  "aggMax": "Highest",
+  "basisCalendar": "Calendar",
+  "basisRolling": "Rolling",
+  "goalAtLeastHint": "At least",
+  "goalAtMostHint": "At most",
+  "addPreset": "Add preset",
+  "addInsight": "Add insight",
+  "pinnedToHome": "On Home",
+  "onSchedule": "Time span",
+  "phaseEvery": "Every how many days",
+  "phaseFor": "For how many days",
+  "addPhase": "Then another rhythm",
+  "kindSinceLast": "Time since the last entry",
+  "kindLastValue": "Latest value",
+  "kindTotal": "Total per day, week or month",
+  "kindGroupTotal": "Totals split by a module",
+  "kindTimeOfDay": "Time of day",
+  "kindCircularTime": "Average time and consistency",
+  "kindDailyFirstLast": "First or last entry of each day",
+  "kindRatio": "Share",
+  "kindDistinct": "Distinct values per period",
+  "kindLongestGap": "Longest gap in a day",
+  "kindTrend": "Trend",
+  "kindChange": "Change per day, week or month",
+  "sourceHours": "Hours",
+  "sourceOrdinal": "A choice, scored",
+  "sourceProduct": "Two numbers multiplied",
+  "pickModule": "Module",
+  "timesModule": "Times",
+  "scoresHint": "Scores like None=0, All=4",
+  "aggDays": "Days with an entry",
+  "splitBy": "Split by",
+  "ratioOfFilters": "Share matching the filters",
+  "noBreakdown": "No breakdown",
+  "justTheTime": "Just the time",
+  "itsLength": "Its length",
+  "whenItStarts": "When it starts",
+  "whenItEnds": "When it ends",
+  "firstOfDay": "First",
+  "lastOfDay": "Last",
+  "addFilter": "Add filter",
+  "onlyWhere": "Only where {name} is",
+  "@onlyWhere": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "presetName": "Name",
+  "daysCount": "{n} days",
+  "@daysCount": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "logged": "Logged",
+  "spreadOver": "{m} minutes either way, {n} entries",
+  "@spreadOver": {
+    "placeholders": {
+      "m": {
+        "type": "String"
+      },
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "rangeTo": "{a} to {b}",
+  "@rangeTo": {
+    "placeholders": {
+      "a": {
+        "type": "String"
+      },
+      "b": {
+        "type": "String"
+      }
+    }
+  },
+  "addWidget": "Add widget",
+  "removeWidget": "Remove widget",
+  "removeWidgetMessage": "It can be added back from Home",
+  "nothingOnHome": "Nothing here yet",
+  "pickIcon": "Pick icon",
+  "pickIconTitle": "Pick an icon",
+  "searchIcons": "Search icons or groups",
+  "allShort": "All",
+  "iconGroupFood": "Food",
+  "iconGroupHome": "Home",
+  "iconGroupOther": "Other",
+  "sectionGoals": "Goals",
+  "noteOn": "Note on {name}",
+  "@noteOn": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "tabGeneral": "General",
+  "icon": "Icon",
+  "recordDay": "Day",
+  "recordDayTime": "Day and time",
+  "noTarget": "None",
+  "decimalsLabel": "Decimals",
+  "severalPicks": "Multiple",
+  "weightHint": "Score",
+  "basisFixed": "Fixed",
+  "severalPerSpan": "Several entries",
+  "onePerSpan": "One entry",
+  "iconGroupTime": "Time",
+  "iconGroupSleep": "Sleep",
+  "iconGroupBody": "Body",
+  "iconGroupFitness": "Fitness",
+  "iconGroupMedicine": "Medicine",
+  "iconGroupMind": "Mind",
+  "iconGroupSocial": "Social",
+  "iconGroupHabits": "Habits",
+  "goalBetweenEntry": "{min} to {max} per entry",
+  "@goalBetweenEntry": {
+    "placeholders": {
+      "min": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "goalAtLeastEntry": "At least {min} per entry",
+  "@goalAtLeastEntry": {
+    "placeholders": {
+      "min": {
+        "type": "String"
+      }
+    }
+  },
+  "goalAtMostEntry": "At most {max} per entry",
+  "@goalAtMostEntry": {
+    "placeholders": {
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "description": "Description",
+  "addModuleChip": "Add",
+  "minutesValue": "{n} min",
+  "@minutesValue": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "spanDays": "{count, plural, =1{Day} other{Days}}",
+  "@spanDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "spanWeeks": "{count, plural, =1{Week} other{Weeks}}",
+  "@spanWeeks": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "spanMonths": "{count, plural, =1{Month} other{Months}}",
+  "@spanMonths": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "moduleTitle": "Title",
+  "off": "Off",
+  "goalOff": "Off",
+  "goalPerEntry": "Per entry",
+  "goalPerSpan": "Per span",
+  "addChoice": "Add option",
+  "optionHint": "Option text",
+  "tabTargets": "Targets",
+  "targetLabel": "Target",
+  "optionsMinimum": "A choice needs at least two options",
+  "primaryModule": "Primary",
+  "startToEnd": "Start to end",
+  "clear": "Clear",
+  "singleChoice": "Single",
+  "addHeldModule": "Add a module to this option",
+  "dayOfStart": "Start day",
+  "dayOfEnd": "End day",
+  "searchTrackers": "Search trackers",
+  "suggestedTrackers": "Suggested",
+  "suggestionsToggle": "Suggestions",
+  "widgetSuggested": "Suggested now",
+  "nothingSuggested": "Nothing suggested now",
+  "justNow": "Just now",
+  "agoValue": "{time} ago",
+  "daysAgo": "{count, plural, =1{1 day ago} other{{count} days ago}}",
+  "@daysAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@agoValue": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "statsTimeOfDay": "Time of day",
+  "statsRelations": "Relations",
+  "daysUntil": "{count, plural, =1{In 1 day} other{In {count} days}}",
+  "@daysUntil": {"placeholders": {"count": {"type": "int"}}},
+  "daysValue": "{count, plural, =1{1 day} other{{count} days}}",
+  "@daysValue": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "calendarFull": "Whole month",
+  "calendarWeek": "One week",
+  "sectionLive": "Running now",
+  "sectionLatest": "Latest",
+  "sectionCalendar": "Calendar",
+  "prevMonth": "Previous month",
+  "nextMonth": "Next month",
+  "pickMonth": "Months",
+  "sortCustom": "Custom",
+  "sortName": "Name",
+  "sortLastAdded": "Last added",
+  "sortEntryCount": "Entries",
+  "sortAscending": "Asc",
+  "sortDescending": "Desc",
+  "homeSections": "Sections",
+  "homeTrackerLogs": "Each tracker",
+  "gapMonths": "{count, plural, =1{1 month} other{{count} months}}",
+  "@gapMonths": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "gapDays": "{count, plural, =1{1 day} other{{count} days}}",
+  "@gapDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "gapHours": "{count, plural, =1{1 hour} other{{count} hours}}",
+  "@gapHours": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "gapMinutes": "{count, plural, =1{1 minute} other{{count} minutes}}",
+  "@gapMinutes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "sinceLastEntry": "Since the last",
+  "noLogsOnDay": "No logs on this day",
+  "sectionsOff": "Off",
+  "goalBoundsConflict": "At least can't be above At most",
+  "startTimer": "Start a timer",
+  "timerStarted": "Timer started",
+  "chooseTrackerForTimer": "Choose a tracker",
+  "noTimedTracker": "No tracker has a Duration yet",
+  "setupMore": "More options",
+  "setupContinue": "Continue",
+  "privacyRead": "I've read the {policy}",
+  "@privacyRead": {
+    "placeholders": {
+      "policy": {
+        "type": "String"
+      }
+    }
+  },
+  "privacyPolicy": "privacy policy",
+  "privacyTitle": "Privacy",
+  "privacyOfflineTitle": "Nothing leaves your phone",
+  "privacyOffline": "OpenTracker has no account, no servers, no ads and no analytics. Its release build doesn't even have permission to use the internet, so Android won't let it go online",
+  "privacyDataTitle": "Your data",
+  "privacyData": "Your trackers, entries, Journal notes and settings stay only in the app's storage on this phone, unless you turn on Android backup. Uninstalling the app deletes them, and deleting an entry or a tracker deletes it for good",
+  "privacyBackupsTitle": "Backups",
+  "privacyBackups": "A backup is made only when you ask for one: a plain readable file, JSON or Excel, saved where you choose. Where it goes from there is up to you. Android's own backup to your Google account is off unless you tick Allow Android to back up my data in Settings, under Data. Ticked, Android copies the app's data only when it encrypts it with your screen lock, so Google can't read it. Some phone makers' transfer tools may still copy the app's data",
+  "privacyUpdatesTitle": "Update check",
+  "privacyUpdates": "Only when you tap Check for updates in About, Google Play (not this app) looks for a newer version; Google receives the app's version and device details",
+  "privacyLockTitle": "Fingerprint lock",
+  "privacyLock": "Your fingerprint is checked by Android itself; the app never sees it",
+  "privacyOk": "Got it",
+  "statsHeat": "Activity",
+  "statsGraph": "Trends",
+  "statsBars": "Amounts",
+  "statsAllEntries": "All trackers",
+  "statsReset": "Reset",
+  "statsAddData": "Add data",
+  "statsFrameDays": "{count} days",
+  "@statsFrameDays": {"placeholders": {"count": {"type": "int"}}},
+  "statsFrameYear": "1 year",
+  "relLookAt": "Look at",
+  "relCompareWith": "Compare with",
+  "relAnd": "and",
+  "relWith": "With {name}",
+  "@relWith": {"placeholders": {"name": {"type": "String"}}},
+  "relWithout": "Without {name}",
+  "@relWithout": {"placeholders": {"name": {"type": "String"}}},
+  "relHigher": "{name} higher",
+  "@relHigher": {"placeholders": {"name": {"type": "String"}}},
+  "relLower": "{name} lower",
+  "@relLower": {"placeholders": {"name": {"type": "String"}}},
+  "relWithAll": "With all of them",
+  "relWithNone": "With none of them",
+  "relOnDays": "on days with {name}",
+  "@relOnDays": {"placeholders": {"name": {"type": "String"}}},
+  "relAfter": "the day after {name}",
+  "@relAfter": {"placeholders": {"name": {"type": "String"}}},
+  "relOnHigher": "on days with higher {name}",
+  "@relOnHigher": {"placeholders": {"name": {"type": "String"}}},
+  "relAfterHigher": "the day after higher {name}",
+  "@relAfterHigher": {"placeholders": {"name": {"type": "String"}}},
+  "relOnAll": "on days with all of them",
+  "relAfterAll": "the day after all of them",
+  "relMore": "{diff} more {when}",
+  "@relMore": {"placeholders": {"diff": {"type": "String"}, "when": {"type": "String"}}},
+  "relLess": "{diff} less {when}",
+  "@relLess": {"placeholders": {"diff": {"type": "String"}, "when": {"type": "String"}}},
+  "relSame": "No difference {when}",
+  "@relSame": {"placeholders": {"when": {"type": "String"}}},
+  "statsDayEmpty": "Nothing on this day",
+  "spanYears": "{count, plural, =1{Year} other{Years}}",
+  "@spanYears": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "statsPatterns": "Patterns",
+  "statsByWeekday": "By weekday",
+  "statsGaps": "Gaps",
+  "statsLast": "Last",
+  "statsUsualGap": "Usual gap",
+  "statsLongestGap": "Longest gap",
+  "statsNoData": "No data",
+  "statsSameDay": "The same day",
+  "statsNextDay": "The day after",
+  "statsChange": "Change",
+  "statsSoFar": "Both up to the same day",
+  "statsAnswers": "Answers",
+  "startDate": "Start date",
+  "endDate": "End date",
+  "endBeforeStart": "The end is before the start"
+}

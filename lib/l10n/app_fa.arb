@@ -1,0 +1,582 @@
+{
+  "@@locale": "fa",
+  "home": "خانه",
+  "statistics": "آمار",
+  "trackers": "ردیاب‌ها",
+  "journal": "دفتر یادداشت",
+  "newNote": "یادداشت تازه",
+  "deleteAttachment": "حذف پیوست",
+  "toolNumbered": "فهرست شماره‌دار",
+  "toolHeader": "سرتیتر",
+  "toolTime": "مهر زمان",
+  "toolErase": "پاک کردن خط",
+  "closeKeyboard": "بستن صفحه‌کلید",
+  "toolCheckbox": "کادر تیک",
+  "toolList": "فهرست نقطه‌دار",
+  "noteWhen": "زمان",
+  "tplCustom": "سفارشی",
+  "tplSleep": "خواب",
+  "tplSleepQuality": "کیفیت",
+  "tplWater": "آب",
+  "tplWaterAmount": "مقدار",
+  "tplWeight": "وزن",
+  "tplWorkout": "ورزش",
+  "tplWorkoutType": "نوع",
+  "tplStrength": "قدرتی",
+  "tplCardio": "هوازی",
+  "tplStretching": "کششی",
+  "tplMood": "حال‌وهوا",
+  "tplMoodLevel": "سطح",
+  "tplMood1": "خیلی پایین",
+  "tplMood2": "پایین",
+  "tplMood3": "معمولی",
+  "tplMood4": "بالا",
+  "tplMood5": "خیلی بالا",
+  "tplTeeth": "مراقبت از دندان",
+  "tplDone": "انجام شد",
+  "settings": "تنظیمات",
+  "addEntry": "ثبت تازه",
+  "addTracker": "ردیاب تازه",
+  "backAgainToExit": "برای خروج دوباره بازگشت را بزنید",
+  "edit": "ویرایش",
+  "close": "بستن",
+  "noteLabel": "یادداشت",
+  "cancel": "انصراف",
+  "delete": "حذف",
+  "save": "ذخیره",
+  "undo": "بازگردانی",
+  "pickDate": "انتخاب تاریخ",
+  "today": "امروز",
+  "colorPickerTitle": "انتخاب رنگ",
+  "colorPickerTabMain": "اصلی",
+  "colorPickerTabCustom": "دلخواه",
+  "hexLabel": "کد HEX",
+  "invalidHexCode": "کد HEX نامعتبر است",
+  "persian": "فارسی",
+  "english": "انگلیسی",
+  "sectionPersonalization": "شخصی‌سازی",
+  "sectionData": "داده‌ها",
+  "system": "سیستم",
+  "light": "روشن",
+  "dark": "تیره",
+  "themeColors": "رنگ تم",
+  "calendarJalali": "شمسی",
+  "calendarGregorian": "میلادی",
+  "dateOrderDmy": "روز/ماه/سال",
+  "dateOrderMdy": "ماه/روز/سال",
+  "dateOrderYmd": "سال/ماه/روز",
+  "haptics": "لرزش",
+  "keepFolds": "حفظ بازوبسته",
+  "keepPlace": "حفظ جایگاه",
+  "backup": "پشتیبان",
+  "restore": "بازیابی",
+  "backupNameReset": "نام پیش‌فرض",
+  "share": "اشتراک",
+  "backupSubject": "پشتیبان OpenTracker",
+  "backupSavedIn": "پشتیبان در {folder} ذخیره شد",
+  "@backupSavedIn": {
+    "placeholders": {
+      "folder": {
+        "type": "String"
+      }
+    }
+  },
+  "backupFolderReset": "ذخیره در دانلود",
+  "androidBackup": "اندروید از داده‌هایم پشتیبان بگیرد",
+  "showTutorials": "آموزش",
+  "androidBackupAbout": "درباره پشتیبان اندروید",
+  "androidBackupInfo": "داده‌هایتان با قفل صفحه شما رمزشده می‌ماند و گوگل نمی‌تواند آن را بخواند. گوشی اندرویدی تازه را با همان حساب گوگل و قفل صفحه گوشی قبلی راه‌اندازی کنید تا داده‌هایتان آنجا بازگردانده شود",
+  "opening": "در حال باز کردن",
+  "backupSaved": "پشتیبان ذخیره شد",
+  "backupError": "خطا در پشتیبان‌گیری: {error}",
+  "@backupError": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "restoreChoiceMessage": "برنامه از قبل داده دارد. با داده‌های فعلی چه کنیم؟",
+  "restoreDeleteCurrent": "حذف داده فعلی",
+  "restoreBackUpThenDelete": "پشتیبان و حذف",
+  "restoreMerge": "ادغام داده‌ها",
+  "restoreDone": "بازیابی شد",
+  "restoreError": "بازیابی انجام نشد و چیزی تغییر نکرد: {error}",
+  "@restoreError": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "notABackup": "این فایل پشتیبان نیست",
+  "openBackup": "باز کردن",
+  "loggedCount": "{count} ثبت",
+  "@loggedCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "pinToHome": "سنجاق به خانه",
+  "deleteTracker": "حذف ردیاب",
+  "deleteTrackerMessage": "{name} و هر چه در آن ثبت شده حذف می‌شود",
+  "@deleteTrackerMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "biometricLock": "قفل بیومتریک",
+  "deviceNoBiometry": "این دستگاه از احراز هویت بیومتریک پشتیبانی نمی‌کند",
+  "biometricEnableReason": "برای روشن کردن قفل برنامه، هویت خود را تأیید کنید",
+  "biometricDisableReason": "برای خاموش کردن قفل برنامه، هویت خود را تأیید کنید",
+  "authFailed": "تأیید هویت انجام نشد",
+  "biomNotAvailable": "حسگر در دسترس نیست",
+  "biomNotEnrolled": "هیچ اثر انگشت یا چهره‌ای ثبت نشده است",
+  "passcodeNotSet": "قفل صفحه، پین یا الگو، تنظیم نشده است",
+  "lockedOut": "تلاش‌های ناموفق زیاد شد، بعداً دوباره امتحان کنید",
+  "permanentlyLockedOut": "قفل شد، از پین یا الگوی خود استفاده کنید",
+  "authUnavailable": "تأیید هویت در دسترس نیست",
+  "unlockReason": "برای باز کردن برنامه، هویت خود را تأیید کنید",
+  "yes": "بله",
+  "no": "خیر",
+  "hours": "ساعت",
+  "minutes": "دقیقه",
+  "running": "در جریان",
+  "newOption": "گزینه تازه",
+  "add": "افزودن",
+  "saveChanges": "ذخیره تغییرات",
+  "deleteEntry": "حذف ورودی",
+  "deleteEntryMessage": "این ورودی برای همیشه حذف می‌شود",
+  "entryDeleted": "ورودی حذف شد",
+  "trackerGone": "این ردیاب دیگر وجود ندارد",
+  "start": "شروع",
+  "stop": "توقف",
+  "paused": "متوقف",
+  "pauseTimer": "مکث",
+  "resumeTimer": "ادامه",
+  "timerDone": "پایان",
+  "discardTimer": "دور انداختن این زمان‌سنج",
+  "discardTimerMessage": "زمانی که تا الان گذشته نگه داشته نمی‌شود",
+  "settingsHome": "خانه",
+  "sectionThisPeriod": "این دوره",
+  "sectionInsights": "بینش‌ها",
+  "streak": "پشت سر هم",
+  "successRate": "نرخ موفقیت",
+  "goalBetween": "{min} تا {max} در هر دوره",
+  "@goalBetween": {
+    "placeholders": {
+      "min": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "goalAtLeast": "دست‌کم {min} در هر دوره",
+  "@goalAtLeast": {
+    "placeholders": {
+      "min": {
+        "type": "String"
+      }
+    }
+  },
+  "goalAtMost": "حداکثر {max} در هر دوره",
+  "@goalAtMost": {
+    "placeholders": {
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "takenOf": "{taken} از {expected}",
+  "@takenOf": {
+    "placeholders": {
+      "taken": {
+        "type": "String"
+      },
+      "expected": {
+        "type": "String"
+      }
+    }
+  },
+  "nextDue": "نوبت بعد {date}",
+  "@nextDue": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "nothingDueYet": "هنوز چیزی سررسید نشده",
+  "nothingMoreScheduled": "برنامه دیگری نیست",
+  "noEntriesYet": "هنوز ورودی‌ای نیست",
+  "@runningSince": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "notEnoughData": "داده کافی نیست",
+  "hoursValue": "{n} ساعت",
+  "@hoursValue": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "sectionNow": "اکنون",
+  "sectionDueToday": "سررسید امروز",
+  "sectionDoneToday": "انجام‌شده امروز",
+  "sectionRunning": "در جریان",
+  "sectionQuickLog": "ثبت سریع",
+  "sectionToday": "امروز",
+  "nothingLoggedToday": "امروز هنوز چیزی ثبت نشده",
+  "entryLogged": "{name} ثبت شد",
+  "@entryLogged": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "takenAt": "بله، ساعت {time}",
+  "@takenAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "noAt": "خیر، ساعت {time}",
+  "@noAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "newTracker": "ردیاب تازه",
+  "editTracker": "ویرایش ردیاب",
+  "trackerName": "نام",
+  "color": "رنگ",
+  "sectionModules": "ماژول‌ها",
+  "sectionPresets": "پیش‌تنظیم‌ها",
+  "moduleNumber": "عدد",
+  "moduleDuration": "مدت",
+  "moduleYesNo": "بله یا خیر",
+  "moduleText": "متن",
+  "moduleChoice": "انتخابی",
+  "moduleFlag": "پرچم",
+  "removeModule": "حذف ماژول",
+  "unit": "واحد",
+  "required": "الزامی",
+  "allowNewOptions": "گزینه تازه هنگام ثبت",
+  "alwaysShown": "همیشه نمایان",
+  "whenModule": "وقتی {name} برابر است با",
+  "@whenModule": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "totalCount": "ورودی‌ها",
+  "totalTime": "زمان",
+  "totalNumber": "یک عدد",
+  "aggLatest": "آخرین",
+  "aggSum": "جمع",
+  "aggAverage": "میانگین",
+  "aggMin": "کمترین",
+  "aggMax": "بیشترین",
+  "basisCalendar": "تقویمی",
+  "basisRolling": "غلتان",
+  "goalAtLeastHint": "دست‌کم",
+  "goalAtMostHint": "حداکثر",
+  "addPreset": "افزودن پیش‌تنظیم",
+  "addInsight": "افزودن بینش",
+  "pinnedToHome": "در خانه",
+  "onSchedule": "بازه زمانی",
+  "phaseEvery": "هر چند روز",
+  "phaseFor": "تا چند روز",
+  "addPhase": "سپس آهنگی دیگر",
+  "kindSinceLast": "زمان از آخرین ورودی",
+  "kindLastValue": "آخرین مقدار",
+  "kindTotal": "جمع روزانه، هفتگی یا ماهانه",
+  "kindGroupTotal": "جمع به تفکیک یک ماژول",
+  "kindTimeOfDay": "ساعت روز",
+  "kindCircularTime": "میانگین زمان و نظم",
+  "kindDailyFirstLast": "اولین یا آخرین ورودی هر روز",
+  "kindRatio": "سهم",
+  "kindDistinct": "مقادیر متمایز در هر دوره",
+  "kindLongestGap": "طولانی‌ترین فاصله در روز",
+  "kindTrend": "روند",
+  "kindChange": "تغییر روزانه، هفتگی یا ماهانه",
+  "sourceHours": "ساعت‌ها",
+  "sourceOrdinal": "یک گزینه، با امتیاز",
+  "sourceProduct": "حاصل‌ضرب دو عدد",
+  "pickModule": "ماژول",
+  "timesModule": "ضرب در",
+  "scoresHint": "امتیازها مثل هیچ=0، همه=4",
+  "aggDays": "روزهای دارای ورودی",
+  "splitBy": "تفکیک بر اساس",
+  "ratioOfFilters": "سهم ورودی‌های مطابق فیلترها",
+  "noBreakdown": "بدون تفکیک",
+  "justTheTime": "فقط زمان",
+  "itsLength": "طول آن",
+  "whenItStarts": "زمان شروع",
+  "whenItEnds": "زمان پایان",
+  "firstOfDay": "اولین",
+  "lastOfDay": "آخرین",
+  "addFilter": "افزودن فیلتر",
+  "onlyWhere": "فقط وقتی {name}",
+  "@onlyWhere": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "presetName": "نام",
+  "daysCount": "{n} روز",
+  "@daysCount": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "logged": "ثبت شد",
+  "spreadOver": "{m} دقیقه پس و پیش، {n} ورودی",
+  "@spreadOver": {
+    "placeholders": {
+      "m": {
+        "type": "String"
+      },
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "rangeTo": "{a} تا {b}",
+  "@rangeTo": {
+    "placeholders": {
+      "a": {
+        "type": "String"
+      },
+      "b": {
+        "type": "String"
+      }
+    }
+  },
+  "addWidget": "افزودن ویجت",
+  "removeWidget": "حذف ویجت",
+  "removeWidgetMessage": "می‌شود دوباره از خانه افزودش",
+  "nothingOnHome": "هنوز چیزی اینجا نیست",
+  "pickIcon": "انتخاب آیکن",
+  "pickIconTitle": "انتخاب آیکن",
+  "searchIcons": "جستجوی نام انگلیسی آیکن یا نام گروه",
+  "allShort": "همه",
+  "iconGroupFood": "خوراکی",
+  "iconGroupHome": "خانه",
+  "iconGroupOther": "سایر",
+  "sectionGoals": "هدف‌ها",
+  "noteOn": "یادداشت {name}",
+  "tabGeneral": "عمومی",
+  "icon": "آیکن",
+  "recordDay": "روز",
+  "recordDayTime": "روز و ساعت",
+  "noTarget": "هیچ",
+  "decimalsLabel": "اعشار",
+  "severalPicks": "چندتایی",
+  "weightHint": "امتیاز",
+  "basisFixed": "ثابت",
+  "severalPerSpan": "چند ورودی",
+  "onePerSpan": "یک ورودی",
+  "iconGroupTime": "زمان",
+  "iconGroupSleep": "خواب",
+  "iconGroupBody": "بدن",
+  "iconGroupFitness": "ورزش",
+  "iconGroupMedicine": "دارو",
+  "iconGroupMind": "ذهن",
+  "iconGroupSocial": "اجتماعی",
+  "iconGroupHabits": "عادت‌ها",
+  "goalBetweenEntry": "{min} تا {max} در هر ورودی",
+  "goalAtLeastEntry": "دست‌کم {min} در هر ورودی",
+  "goalAtMostEntry": "حداکثر {max} در هر ورودی",
+  "description": "توضیح",
+  "addModuleChip": "افزودن",
+  "minutesValue": "{n} دقیقه",
+  "spanDays": "{count, plural, other{روز}}",
+  "spanWeeks": "{count, plural, other{هفته}}",
+  "spanMonths": "{count, plural, other{ماه}}",
+  "moduleTitle": "عنوان",
+  "off": "خاموش",
+  "goalOff": "خاموش",
+  "goalPerEntry": "هر ورودی",
+  "goalPerSpan": "هر بازه",
+  "addChoice": "افزودن گزینه",
+  "optionHint": "متن گزینه",
+  "tabTargets": "هدف‌ها",
+  "targetLabel": "هدف",
+  "optionsMinimum": "انتخابی دست‌کم دو گزینه می‌خواهد",
+  "primaryModule": "اصلی",
+  "startToEnd": "از شروع تا پایان",
+  "clear": "پاک کردن",
+  "singleChoice": "تکی",
+  "addHeldModule": "افزودن ماژول به این گزینه",
+  "dayOfStart": "روز شروع",
+  "dayOfEnd": "روز پایان",
+  "searchTrackers": "جستجوی ردیاب‌ها",
+  "suggestedTrackers": "پیشنهادی",
+  "suggestionsToggle": "پیشنهادها",
+  "widgetSuggested": "پیشنهاد برای الان",
+  "nothingSuggested": "فعلاً پیشنهادی نیست",
+  "justNow": "همین حالا",
+  "agoValue": "{time} پیش",
+  "daysAgo": "{count, plural, other{{count} روز پیش}}",
+  "statsTimeOfDay": "ساعت‌های روز",
+  "statsRelations": "ارتباط‌ها",
+  "daysUntil": "{count, plural, other{{count} روز دیگر}}",
+  "daysValue": "{count, plural, other{{count} روز}}",
+  "calendarFull": "کل ماه",
+  "calendarWeek": "یک هفته",
+  "sectionLive": "در جریان",
+  "sectionLatest": "آخرین ثبت‌ها",
+  "sectionCalendar": "تقویم",
+  "prevMonth": "ماه قبل",
+  "nextMonth": "ماه بعد",
+  "pickMonth": "ماه‌ها",
+  "sortCustom": "سفارشی",
+  "sortName": "نام",
+  "sortLastAdded": "آخرین ثبت",
+  "sortEntryCount": "تعداد ثبت",
+  "sortAscending": "صعودی",
+  "sortDescending": "نزولی",
+  "homeSections": "بخش‌ها",
+  "homeTrackerLogs": "هر ردیاب",
+  "gapMonths": "{count, plural, other{{count} ماه}}",
+  "@gapMonths": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "gapDays": "{count, plural, other{{count} روز}}",
+  "@gapDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "gapHours": "{count, plural, other{{count} ساعت}}",
+  "@gapHours": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "gapMinutes": "{count, plural, other{{count} دقیقه}}",
+  "@gapMinutes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "sinceLastEntry": "از آخرین ثبت",
+  "noLogsOnDay": "در این روز ثبتی نیست",
+  "sectionsOff": "خاموش",
+  "goalBoundsConflict": "دست‌کم نمی‌تواند از حداکثر بیشتر باشد",
+  "startTimer": "شروع زمان‌سنج",
+  "timerStarted": "زمان‌سنج شروع شد",
+  "chooseTrackerForTimer": "انتخاب ردیاب",
+  "noTimedTracker": "هنوز هیچ ردیابی مدت ندارد",
+  "setupMore": "گزینه‌های بیشتر",
+  "setupContinue": "ادامه",
+  "privacyRead": "{policy} را خوانده‌ام",
+  "@privacyRead": {
+    "placeholders": {
+      "policy": {
+        "type": "String"
+      }
+    }
+  },
+  "privacyPolicy": "سیاست حریم خصوصی",
+  "privacyTitle": "حریم خصوصی",
+  "privacyOfflineTitle": "هیچ چیز از گوشی شما بیرون نمی‌رود",
+  "privacyOffline": "OpenTracker حساب کاربری، سرور، تبلیغ و آمارگیری ندارد. نسخهٔ نهایی آن حتی اجازهٔ استفاده از اینترنت را ندارد، پس اندروید نمی‌گذارد آنلاین شود",
+  "privacyDataTitle": "داده‌های شما",
+  "privacyData": "ردیاب‌ها، ثبت‌ها، یادداشت‌های دفتر و تنظیمات شما فقط در حافظهٔ برنامه روی همین گوشی می‌مانند، مگر پشتیبان‌گیری اندروید را روشن کنید. حذف برنامه آن‌ها را پاک می‌کند و حذف یک ثبت یا ردیاب آن را برای همیشه پاک می‌کند",
+  "privacyBackupsTitle": "پشتیبان‌ها",
+  "privacyBackups": "پشتیبان فقط وقتی ساخته می‌شود که بخواهید: یک پروندهٔ ساده و خوانا، JSON یا اکسل، در جایی که خودتان انتخاب می‌کنید. از آن به بعد به هر جا برود با شماست. پشتیبان‌گیری خود اندروید در حساب گوگل شما خاموش است مگر در تنظیمات، بخش داده‌ها، «اندروید از داده‌هایم پشتیبان بگیرد» را تیک بزنید. با تیک، اندروید داده‌های برنامه را فقط وقتی کپی می‌کند که با قفل صفحهٔ شما رمزگذاری شده باشند، پس گوگل نمی‌تواند آن‌ها را بخواند. ابزار انتقال برخی سازندگان گوشی ممکن است باز هم داده‌های برنامه را کپی کند",
+  "privacyUpdatesTitle": "بررسی به‌روزرسانی",
+  "privacyUpdates": "فقط وقتی در بخش درباره «بررسی به‌روزرسانی» را بزنید، گوگل پلی (نه این برنامه) نسخه تازه‌تر را پیدا می‌کند؛ گوگل نسخه برنامه و مشخصات دستگاه را دریافت می‌کند",
+  "privacyLockTitle": "قفل اثر انگشت",
+  "privacyLock": "اثر انگشت شما را خود اندروید بررسی می‌کند و برنامه هرگز آن را نمی‌بیند",
+  "privacyOk": "فهمیدم",
+  "statsHeat": "فعالیت",
+  "statsGraph": "روند",
+  "statsBars": "مقدارها",
+  "statsAllEntries": "همه ردیاب‌ها",
+  "statsReset": "بازنشانی",
+  "statsAddData": "افزودن داده",
+  "statsFrameDays": "{count} روز",
+  "@statsFrameDays": {"placeholders": {"count": {"type": "int"}}},
+  "statsFrameYear": "یک سال",
+  "relLookAt": "بررسی",
+  "relCompareWith": "مقایسه با",
+  "relAnd": "و",
+  "relWith": "با {name}",
+  "@relWith": {"placeholders": {"name": {"type": "String"}}},
+  "relWithout": "بدون {name}",
+  "@relWithout": {"placeholders": {"name": {"type": "String"}}},
+  "relHigher": "{name} بالاتر",
+  "@relHigher": {"placeholders": {"name": {"type": "String"}}},
+  "relLower": "{name} پایین‌تر",
+  "@relLower": {"placeholders": {"name": {"type": "String"}}},
+  "relWithAll": "با همه آن‌ها",
+  "relWithNone": "بدون هیچ‌کدام",
+  "relOnDays": "در روزهای دارای {name}",
+  "@relOnDays": {"placeholders": {"name": {"type": "String"}}},
+  "relAfter": "روز پس از {name}",
+  "@relAfter": {"placeholders": {"name": {"type": "String"}}},
+  "relOnHigher": "در روزهای با {name} بالاتر",
+  "@relOnHigher": {"placeholders": {"name": {"type": "String"}}},
+  "relAfterHigher": "روز پس از {name} بالاتر",
+  "@relAfterHigher": {"placeholders": {"name": {"type": "String"}}},
+  "relOnAll": "در روزهای دارای همه آن‌ها",
+  "relAfterAll": "روز پس از همه آن‌ها",
+  "relMore": "{when}: {diff} بیشتر",
+  "@relMore": {"placeholders": {"diff": {"type": "String"}, "when": {"type": "String"}}},
+  "relLess": "{when}: {diff} کمتر",
+  "@relLess": {"placeholders": {"diff": {"type": "String"}, "when": {"type": "String"}}},
+  "relSame": "{when}: بدون تفاوت",
+  "@relSame": {"placeholders": {"when": {"type": "String"}}},
+  "statsDayEmpty": "در این روز چیزی نیست",
+  "spanYears": "{count, plural, other{سال}}",
+  "statsPatterns": "الگوها",
+  "statsByWeekday": "بر اساس روز هفته",
+  "statsGaps": "فاصله‌ها",
+  "statsLast": "آخرین",
+  "statsUsualGap": "فاصله معمول",
+  "statsLongestGap": "طولانی‌ترین فاصله",
+  "statsNoData": "بدون داده",
+  "statsSameDay": "همان روز",
+  "statsNextDay": "روز بعد",
+  "statsChange": "تغییر",
+  "statsSoFar": "هر دو تا همین روز",
+  "statsAnswers": "پاسخ‌ها",
+  "startDate": "تاریخ شروع",
+  "endDate": "تاریخ پایان",
+  "endBeforeStart": "پایان پیش از شروع است"
+}
