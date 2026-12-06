@@ -97,10 +97,10 @@ class NavTabIcon extends StatefulWidget {
 }
 
 class _NavTabIconState extends State<NavTabIcon> with SingleTickerProviderStateMixin, _PlaysOnBounce {
-  /// How long each plays: the lights three flashes, the cuts a slow drift,
+  /// How long each plays: the lights three flashes, the ring a sweep in each piece,
   /// the line a slow carving, the shape its even turn (OpenFinances's gear's
   /// speed: 120 degrees in 1.3 s).
-  static const _durations = [1200, 1800, 2400, 1950];
+  static const _durations = [1200, 1300, 2400, 1950];
 
   @override
   Duration get duration => Duration(milliseconds: _durations[widget.tab]);
@@ -172,27 +172,21 @@ class NavIconPainter extends CustomPainter {
     canvas.drawCircle(i == 1 ? _bottom : _top, _lightR + .004, Paint()..color = flash);
   }
 
-  // ---- Statistics: a ring cut in three; the cuts drift ----------------------
+  // ---- Statistics: a ring cut in three; each piece is swept in ----------------
 
   /// The ring in the 1 x 1 box (measured on the file's own paths: it matches
   /// them), and the width of the gaps its pieces are cut apart by.
   static const _centre = Offset(0.50044, 0.49956);
   static const double _outer = 0.50044, _inner = 0.19053, _gap = 0.0586;
 
-  /// A wave that starts and ends still, with a mind of its own: two
-  /// frequencies, [seed] sets where they begin.
-  static double _wave(double t, double seed) =>
-      math.sin(math.pi * t) *
-      (.62 * math.sin(2 * math.pi * (1.3 + seed * .45) * t + seed * 2.1) +
-          .38 * math.sin(2 * math.pi * (2.2 + seed * .3) * t + seed * 4.3));
+  /// The cuts' places: straight up, to the right, and a half way down that
+  /// quarter. They never move.
+  static const _cutAngles = [-math.pi / 2, 0.0, math.pi / 4];
+  static const _bounds = Rect.fromLTWH(-.1, -.1, 1.2, 1.2);
 
-  void _pie(Canvas canvas, Paint ink) {
-    // The three cuts rest at straight up, to the right and a half way down
-    // that quarter; each wanders on its own, never so far that a piece goes.
-    final up = -math.pi / 2 + _rad(24) * _wave(t, 0);
-    final right = up + math.pi / 2 + _rad(38) * _wave(t, 1);
-    final down = right + math.pi / 4 + _rad(17) * _wave(t, 2);
-    canvas.saveLayer(const Rect.fromLTWH(-.1, -.1, 1.2, 1.2), Paint());
+  /// The ring with its three cuts, drawn into a layer of its own.
+  void _ring(Canvas canvas, Paint ink) {
+    canvas.saveLayer(_bounds, Paint());
     canvas.drawPath(
       Path()
         ..fillType = PathFillType.evenOdd
@@ -203,7 +197,7 @@ class NavIconPainter extends CustomPainter {
     final cut = Paint()
       ..blendMode = BlendMode.clear
       ..isAntiAlias = true;
-    for (final angle in [up, right, down]) {
+    for (final angle in _cutAngles) {
       canvas
         ..save()
         ..translate(_centre.dx, _centre.dy)
@@ -214,7 +208,33 @@ class NavIconPainter extends CustomPainter {
     canvas.restore();
   }
 
-  static double _rad(double degrees) => degrees * math.pi / 180;
+  void _pie(Canvas canvas, Paint ink) {
+    // The ring eases back, and each of its three pieces is brought forward
+    // again from its own start, clockwise, on one ease in and out: they begin
+    // and end together, so the longer a piece the faster its edge goes. It
+    // ends as the icon.
+    final sweep = Curves.easeInOutCubic.transform((t / .9).clamp(0.0, 1.0));
+    final back = 1 - .7 * Curves.easeOut.transform((t / .1).clamp(0.0, 1.0));
+    canvas.saveLayer(_bounds, Paint()..color = Color.fromRGBO(0, 0, 0, back));
+    _ring(canvas, ink);
+    canvas.restore();
+    if (sweep <= 0) return;
+    canvas.save();
+    if (sweep < 1) {
+      final wedges = Path();
+      for (var i = 0; i < _cutAngles.length; i++) {
+        final from = _cutAngles[i];
+        final to = i + 1 < _cutAngles.length ? _cutAngles[i + 1] : _cutAngles[0] + 2 * math.pi;
+        wedges
+          ..moveTo(_centre.dx, _centre.dy)
+          ..arcTo(Rect.fromCircle(center: _centre, radius: 1), from, (to - from) * sweep, false)
+          ..close();
+      }
+      canvas.clipPath(wedges);
+    }
+    _ring(canvas, ink);
+    canvas.restore();
+  }
 
   // ---- Journal: "Notebook"; a third line is carved, then fades --------------
 

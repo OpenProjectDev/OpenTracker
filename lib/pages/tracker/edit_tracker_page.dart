@@ -72,9 +72,14 @@ enum _GoalMode { off, perEntry, perSpan }
 /// One option of a Choice module while it's being edited.
 class _OptionDraft {
   _OptionDraft(ChoiceOption o, this.depth)
-      : label = TextEditingController(text: o.label),
+      : original = o.label,
+        label = TextEditingController(text: o.label),
         weight = TextEditingController(text: o.weight == null ? '' : exactNumber(o.weight!)),
         modules = [for (final m in o.modules) _ModuleDraft(m, depth: depth + 1)];
+
+  /// Its words as it was opened ('' for a new option): entries that picked it
+  /// are changed to its new words when it is renamed.
+  final String original;
 
   /// The depth of the Choice it belongs to (0: the tracker's own).
   final int depth;
@@ -182,6 +187,20 @@ class _ModuleDraft {
   bool? target;
   int decimals;
   final List<_OptionDraft> options;
+
+  /// Adds to [out], by module id, each option of this Choice (and of the
+  /// Choices its options hold) now worded differently than when opened:
+  /// its old words to its new.
+  void collectRenames(Map<String, Map<String, String>> out) {
+    if (type != ModuleType.choice) return;
+    for (final o in options) {
+      final now = o.label.text.trim();
+      if (o.original.isNotEmpty && now.isNotEmpty && now != o.original) (out[id] ??= {})[o.original] = now;
+      for (final m in o.modules) {
+        m.collectRenames(out);
+      }
+    }
+  }
   bool multiSelect;
   NumericAggregation aggregation;
   bool wholeOnEndDay;
@@ -515,17 +534,25 @@ class _EditTrackerPageState extends State<EditTrackerPage> with SingleTickerProv
         schedule: _scheduleNow,
       );
     } else {
-      await provider.saveTracker(base.copyWith(
-        name: name,
-        colorValue: _colorValue,
-        icon: _icon,
-        clearIcon: _icon == null,
-        withTime: _withTime,
-        description: description,
-        modules: defs,
-        schedule: _scheduleNow,
-        clearSchedule: _schedule == null,
-      ));
+      // An option renamed changes in every entry that picked it.
+      final renamed = <String, Map<String, String>>{};
+      for (final m in _modules) {
+        m.collectRenames(renamed);
+      }
+      await provider.saveTracker(
+        base.copyWith(
+          name: name,
+          colorValue: _colorValue,
+          icon: _icon,
+          clearIcon: _icon == null,
+          withTime: _withTime,
+          description: description,
+          modules: defs,
+          schedule: _scheduleNow,
+          clearSchedule: _schedule == null,
+        ),
+        renamed: renamed,
+      );
     }
     if (mounted) Navigator.of(context).pop();
   }

@@ -256,6 +256,66 @@ void main() {
     expect([for (final m in run.modules) m.primary], [true, false]);
   });
 
+  testWidgets('an option renamed changes in every entry that picked it (developer, 2026-12-06)', (tester) async {
+    useTallViewport(tester, height: 6000);
+    await tester.pumpWidget(testApp());
+    await tester.pumpAndSettle();
+    final made = await _provider(tester).createTracker(
+      name: 'Meetings',
+      colorValue: 0xFF2196F3,
+      modules: const [
+        ModuleDef(id: 'w', name: 'Who', type: ModuleType.choice, choices: [ChoiceOption('met'), ChoiceOption('alone')]),
+        ModuleDef(
+          id: 'g',
+          name: 'Tags',
+          type: ModuleType.choice,
+          multiSelect: true,
+          choices: [ChoiceOption('red'), ChoiceOption('blue')],
+        ),
+      ],
+    );
+    final p = _provider(tester);
+    final a = await p.addEntry(made.id, values: {
+      'w': 'met',
+      'g': ['red', 'blue'],
+    });
+    final b = await p.addEntry(made.id, values: {
+      'w': 'alone',
+      'g': ['blue'],
+    });
+    final c = await p.addEntry(made.id, values: {'w': 'met'});
+
+    await _open(tester, existing: made, pumpApp: false);
+    await editorTab(tester, 'Modules');
+    // met becomes mehrdad; red and blue swap words.
+    // (A module of the tracker's own may open as the editor does.)
+    Future<void> openModule(String id) async {
+      if (_key('optionLabel_$id').evaluate().isNotEmpty) return;
+      await tester.tapAt(tester.getRect(_key('moduleBand_$id')).center);
+      await tester.pumpAndSettle();
+    }
+
+    await openModule('w');
+    await tester.enterText(_key('optionLabel_w').at(0), 'mehrdad');
+    await tester.pump();
+    await openModule('g');
+    await tester.enterText(_key('optionLabel_g').at(0), 'blue');
+    await tester.enterText(_key('optionLabel_g').at(1), 'red');
+    await tester.pump();
+    await tester.tap(_key('saveTracker'));
+    await tester.pumpAndSettle();
+
+    Map<String, Object?> values(String id) => p.entriesFor(made.id).firstWhere((e) => e.id == id).values;
+    expect(values(a.id), {'w': 'mehrdad', 'g': ['blue', 'red']});
+    expect(values(b.id), {'w': 'alone', 'g': ['red']});
+    expect(values(c.id), {'w': 'mehrdad'});
+    expect([for (final o in p.trackerById(made.id)!.modules.first.choices) o.label], ['mehrdad', 'alone']);
+
+    // Kept for good: read back from the store.
+    await p.load();
+    expect(p.entriesFor(made.id).firstWhere((e) => e.id == c.id).values['w'], 'mehrdad');
+  });
+
   testWidgets('modules are held by their band and moved; held ones only within their option', (tester) async {
     useTallViewport(tester, height: 6000);
     await tester.pumpWidget(testApp());

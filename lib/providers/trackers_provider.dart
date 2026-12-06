@@ -217,13 +217,47 @@ class TrackersProvider extends ChangeNotifier {
 
   /// Replaces the tracker with [updated] (stamping `lastModified`). The edit
   /// page builds the whole new definition, so there's no per-module plumbing.
-  Future<void> saveTracker(Tracker updated) async {
-    final stamped = updated.copyWith(lastModified: DateTime.now().millisecondsSinceEpoch);
+  /// [renamed] holds the Choice options given new words, by module id, old
+  /// words to new: every entry that picked one now picks the new words.
+  Future<void> saveTracker(Tracker updated, {Map<String, Map<String, String>> renamed = const {}}) async {
+    final now = DateTime.now().millisecondsSinceEpoch;
+    final stamped = updated.copyWith(lastModified: now);
     await _repository.upsertTracker(stamped);
+    if (renamed.isNotEmpty) await _renamePicks(stamped.id, renamed, now);
     _trackers = [
       for (final t in _trackers) if (t.id == stamped.id) stamped else t,
     ];
     notifyListeners();
+  }
+
+  /// Rewrites the picks of tracker [id]'s entries by [renamed] (see
+  /// [saveTracker]): a pick is a string, or a list of them for a Choice
+  /// taking several. All the renames apply at once, so two options may swap
+  /// words.
+  Future<void> _renamePicks(String id, Map<String, Map<String, String>> renamed, int now) async {
+    final changed = <String, TrackerEntry>{};
+    for (final entry in entriesFor(id)) {
+      Map<String, Object?>? values;
+      for (final r in renamed.entries) {
+        final v = entry.values[r.key];
+        Object? next;
+        if (v is String && r.value.containsKey(v)) {
+          next = r.value[v];
+        } else if (v is List && v.any((e) => r.value.containsKey('$e'))) {
+          next = <Object?>{for (final e in v) r.value['$e'] ?? e}.toList();
+        } else {
+          continue;
+        }
+        values ??= {...entry.values};
+        values[r.key] = next;
+      }
+      if (values != null) changed[entry.id] = entry.copyWith(values: values, lastModified: now);
+    }
+    if (changed.isEmpty) return;
+    for (final e in changed.values) {
+      await _repository.addEntry(e);
+    }
+    _setEntries(id, [for (final e in entriesFor(id)) changed[e.id] ?? e]);
   }
 
   Future<void> deleteTracker(String id) async {

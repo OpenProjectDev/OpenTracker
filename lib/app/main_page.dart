@@ -130,8 +130,9 @@ class _MainPageState extends State<MainPage> with WidgetsBindingObserver {
       stop.onBack?.call();
       final page = stop.page;
       if (page != null) {
-        // The page left by a tab jump, back over its tab.
-        Navigator.of(context).push(MaterialPageRoute(builder: page));
+        // The page left by a tab jump, back over its tab: at once, so the tab
+        // under it is never seen sliding by (its own Back still slides out).
+        Navigator.of(context).push(_InstantInRoute(builder: page));
       }
       return;
     }
@@ -231,4 +232,12 @@ Future<void> addFromBar(BuildContext context, AddSheet adds) async {
   }
   if (tracker == null || !context.mounted) return;
   await showEntrySheet(context, trackerId: tracker.id, day: appDay.value);
+}
+
+/// A page that is there at once when pushed, and leaves as any other does.
+class _InstantInRoute extends MaterialPageRoute<void> {
+  _InstantInRoute({required super.builder});
+
+  @override
+  Duration get transitionDuration => Duration.zero;
 }

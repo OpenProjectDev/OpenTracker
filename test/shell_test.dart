@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:opentracker/app/app_bottom_bar.dart' show navTrail;
+import 'package:opentracker/app/app_bottom_bar.dart' show mainTab, navTrail;
 import 'package:opentracker/app/branding_screen.dart';
 import 'package:opentracker/main.dart';
 import 'package:opentracker/models/module.dart';
+import 'package:opentracker/pages/settings/settings_tab.dart';
+import 'package:opentracker/pages/trackers/trackers_page.dart';
 import 'package:opentracker/pages/tracker/edit_tracker_page.dart';
 import 'package:opentracker/providers/settings_provider.dart';
 import 'package:opentracker/providers/trackers_provider.dart';
@@ -33,7 +35,10 @@ Future<void> _back(WidgetTester tester) async {
 void main() {
   // Where Back goes is kept app-wide (as in OpenFinances): each test starts
   // with none.
-  setUp(navTrail.clear);
+  setUp(() {
+    navTrail.clear();
+    mainTab.value = kHomeTab;
+  });
 
   testWidgets('the bottom bar has the four tabs and the "+", no Material NavigationBar', (tester) async {
     await tester.pumpWidget(testApp());
@@ -116,6 +121,46 @@ void main() {
     expect(mainTabShown(tester), kHomeTab);
     await tester.pump(const Duration(seconds: 3));
     await tester.pumpAndSettle();
+  });
+
+  testWidgets('Back from a tracker opened on the trackers page returns straight to that page', (tester) async {
+    await tester.pumpWidget(testApp());
+    await tester.pumpAndSettle();
+    await _addTracker(tester, 'Water');
+    await _addTracker(tester, 'Weight');
+
+    // Settings > Data > Trackers (Data may be left open by an earlier test).
+    await goToTab(tester, kSettingsTab);
+    final band = find.byKey(const ValueKey('settings.trackers'));
+    if (band.evaluate().isEmpty) {
+      await tester.tap(find.text('Data'));
+      await tester.pumpAndSettle();
+    }
+    await tester.scrollUntilVisible(band, 200,
+        scrollable: find.descendant(of: find.byType(SettingsTab), matching: find.byType(Scrollable)).first);
+    await tester.ensureVisible(band);
+    await tester.pumpAndSettle();
+    await tester.tap(band);
+    await tester.pumpAndSettle();
+    expect(find.byType(TrackersPage), findsOneWidget);
+    await tester.tap(find.text('Water'));
+    await tester.pumpAndSettle();
+    expect(find.byType(TrackersPage), findsNothing);
+    expect(mainTabShown(tester), kHomeTab);
+
+    // Back: one frame later the page is already in place, not sliding in over
+    // the Settings tab it was opened from.
+    await tester.binding.handlePopRoute();
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 16));
+    expect(find.byType(TrackersPage), findsOneWidget);
+    expect(tester.getTopLeft(find.byType(TrackersPage)), Offset.zero);
+    await tester.pumpAndSettle();
+
+    // Its own Back goes on to Settings, as ever.
+    await _back(tester);
+    expect(find.byType(TrackersPage), findsNothing);
+    expect(mainTabShown(tester), kSettingsTab);
   });
 
   testWidgets('the whole app, branding screen included, starts and hands over to Home', (tester) async {

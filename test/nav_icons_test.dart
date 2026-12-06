@@ -47,22 +47,28 @@ void main() {
   });
 
   test('Statistics: the ring built from its numbers is the icon', () async {
-    // A moment into the animation the cuts haven't moved yet: the same ring.
+    // At the end of the sweep the ring is whole again: the same ring.
     final rest = await _icon(1, 0);
-    final built = await _icon(1, 1e-9);
+    final built = await _icon(1, 1);
     expect(_differ(rest, built), lessThan(150), reason: 'of ${_side * _side} pixels');
   });
 
-  test('Statistics: the cuts move and never lose a piece', () async {
+  test('Statistics: a sweep brings the ring forward and never loses a piece', () async {
     final rest = await _icon(1, 0);
-    final inks = <int>[];
-    for (var i = 1; i < 40; i++) {
-      final a = await _icon(1, i / 40);
-      inks.add(a.where((v) => v > 128).length);
-      expect(a.where((v) => v > 128).length, greaterThan(rest.where((v) => v > 128).length * .8));
+    int solid(List<int> a) => a.where((v) => v > 200).length;
+    int any(List<int> a) => a.where((v) => v > 40).length;
+    var last = 0;
+    for (var i = 1; i < 20; i++) {
+      final a = await _icon(1, i / 20);
+      // The whole ring is always there, dimmed.
+      expect(any(a), greaterThan(any(rest) * .95), reason: 'at ${i / 20}');
+      // The bright part only grows.
+      expect(solid(a), greaterThanOrEqualTo(last), reason: 'at ${i / 20}');
+      last = solid(a);
     }
-    expect(inks.toSet().length, greaterThan(10), reason: 'it keeps changing');
-    expect(_differ(rest, await _icon(1, .5)), greaterThan(300));
+    expect(solid(await _icon(1, .02)), lessThan(solid(rest) * .15));
+    expect(solid(await _icon(1, .45)), inInclusiveRange(solid(rest) * .3, solid(rest) * .7));
+    expect(_differ(rest, await _icon(1, .45)), greaterThan(300));
   });
 
   test('Home: the top light flashes red, the bottom one orange', () async {
