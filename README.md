@@ -11,6 +11,16 @@ A judgement-free personal measurement and tracking app for Android. It stays on 
 
 Manual input only: there are no wearable, Health or API integrations.
 
+## We're looking for testers
+
+OpenTracker is in closed testing on Google Play, and it needs testers before it can launch. If you have an Android phone and a Google account, you can help:
+
+1. Sign in to Google, then join the testers group: [groups.google.com/g/openprojectdev](https://groups.google.com/g/openprojectdev)
+2. Opt in to the test, using the same Google account: [play.google.com/apps/testing/com.openproject.opentracker](https://play.google.com/apps/testing/com.openproject.opentracker)
+3. [Install OpenTracker from Google Play](https://play.google.com/store/apps/details?id=com.openproject.opentracker), and stay opted in.
+
+Using the app normally is all it takes. Bugs and ideas are welcome in [Issues](https://github.com/OpenProjectDev/OpenTracker/issues).
+
 ## Building
 
 Flutter (stable) and the Android SDK are needed.
