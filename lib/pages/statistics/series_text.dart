@@ -19,6 +19,11 @@ String seriesLabel(BuildContext context, StatSeries s) {
   final r = s.ref;
   if (r == null) return l.statsAllEntries;
   final m = s.module;
+  if (s.option case final o?) {
+    // The module's name too, where another Choice of the tracker has the option.
+    final twice = r.tracker.tree.where((n) => n.module.id != m!.id && n.module.choices.any((c) => c.label == o)).isNotEmpty;
+    return '${isolated(r.name)} · ${twice ? '${isolated(valueTitle(r.tracker, m!) ?? moduleName(l, m))} · ' : ''}${isolated(o)}';
+  }
   if (m == null || namedBy(r.tracker)?.id == m.id) return isolated(r.name);
   // Each side in its own direction.
   return '${isolated(r.name)} · ${isolated(valueTitle(r.tracker, m) ?? moduleName(l, m))}';

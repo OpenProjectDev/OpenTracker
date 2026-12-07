@@ -26,25 +26,30 @@ enum StatSpan { day, week, month, year }
 enum SeriesKind { count, sum, measure }
 
 /// One thing to draw. [ref] null: every tracker's entries; [module] null: a
-/// tracker's entries.
+/// tracker's entries; [option] (a Choice module's option, by its label): the
+/// entries that picked it (developer, 2026-12-06: "Weed - Mr X", not a lump
+/// of all its options).
 class StatSeries {
-  const StatSeries({this.ref, this.module});
+  const StatSeries({this.ref, this.module, this.option});
 
   final TrackerRef? ref;
   final ModuleDef? module;
+  final String? option;
 
   /// Kept in the settings: renames don't lose a pick.
   String get id => ref == null
       ? allId
       : module == null
           ? 'e:${ref!.id}'
-          : 'm:${ref!.id}:${module!.id}';
+          : option != null
+              ? 'o:${ref!.id}:${module!.id}:$option'
+              : 'm:${ref!.id}:${module!.id}';
 
   static const String allId = 'all';
 
   SeriesKind get kind {
     final m = module;
-    if (m == null) return SeriesKind.count;
+    if (m == null || option != null) return SeriesKind.count;
     SeriesKind combined() => m.aggregation == NumericAggregation.sum ? SeriesKind.sum : SeriesKind.measure;
     return switch (m.type) {
       ModuleType.duration => SeriesKind.sum,
@@ -63,9 +68,19 @@ List<StatSeries> allSeries(List<TrackerRef> refs) => [
       const StatSeries(),
       for (final r in refs) ...[
         if (namedBy(r.tracker) == null) StatSeries(ref: r),
-        for (final n in r.tracker.tree) StatSeries(ref: r, module: n.module),
+        for (final n in r.tracker.tree) ...[
+          if (_hasSeries(r.tracker, n.module)) StatSeries(ref: r, module: n.module),
+          // A Choice is its options, one series each.
+          if (n.module.type == ModuleType.choice)
+            for (final c in n.module.choices) StatSeries(ref: r, module: n.module, option: c.label),
+        ],
       ],
     ];
+
+/// Whether [m] is a series of its own: a Choice with no scores is only its
+/// options (or, where it names the tracker, the tracker's entries).
+bool _hasSeries(Tracker t, ModuleDef m) =>
+    m.type != ModuleType.choice || m.choices.any((c) => c.weight != null) || namedBy(t)?.id == m.id;
 
 /// The module that counts what the tracker's entries count, and so goes by the
 /// tracker's name: its Flag, or, where it is the tracker's only module, a
@@ -87,6 +102,12 @@ Map<String, StatSeries> seriesById(List<TrackerRef> refs) {
   for (final r in refs) {
     if (namedBy(r.tracker) case final m?) {
       out[StatSeries(ref: r).id] = StatSeries(ref: r, module: m);
+    }
+    // A pick made before a Choice was only its options: the tracker's entries.
+    for (final n in r.tracker.tree) {
+      if (!_hasSeries(r.tracker, n.module)) {
+        out.putIfAbsent(StatSeries(ref: r, module: n.module).id, () => StatSeries(ref: r, module: namedBy(r.tracker)));
+      }
     }
   }
   return out;
@@ -118,6 +139,7 @@ DateTime? filedAt(Tracker t, ModuleDef? m, TrackerEntry e, DateTime now) {
 double? entryPart(Tracker t, StatSeries s, TrackerEntry e) {
   final m = s.module;
   if (m == null) return t.isMiss(e.values) ? null : 1;
+  if (s.option != null) return e.picks(m.id).contains(s.option) ? 1 : null;
   if (m.isDuration && !t.isNested(m.id)) {
     final length = e.spanOf(m).length();
     return length == null ? null : length.inSeconds / 3600;
@@ -184,6 +206,15 @@ List<double?> seriesValues(StatSeries s, List<TrackerRef> refs, List<(DateTime, 
     return [for (final c in counts) c == 0 ? null : c.toDouble()];
   }
   final t = s.ref!.tracker;
+  if (s.option != null) {
+    final counts = List<int>.filled(spans.length, 0);
+    for (final e in s.ref!.entries) {
+      if (!e.picks(m.id).contains(s.option)) continue;
+      final i = spanIndex(spans, e.moment(onEnd: t.wholeOnEndDay));
+      if (i >= 0) counts[i]++;
+    }
+    return [for (final c in counts) c == 0 ? null : c.toDouble()];
+  }
   final held = List<List<TrackerEntry>?>.filled(spans.length, null);
   for (final e in s.ref!.entries) {
     final filed = filedAt(t, m, e, at);

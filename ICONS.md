@@ -58,12 +58,11 @@ The developer's choice (2026-11-07). `python tool/gen_nav_icons.py` turns their 
 
 | File | Tab | Icon | Artist | Flaticon ID |
 |---|---|---|---|---|
-| `tool/nav_icons/database-hidemaru.svg` | Home | Database | HideMaru | 10325618 |
 | `tool/nav_icons/pie-chart.svg` | Statistics | Pie chart | Magnific | 3372533 |
 | `tool/nav_icons/notebook.svg` | Journal | Notebook | Us and Up | 6780586 |
 | `tool/nav_icons/settings.svg` | Settings | Settings | Graphics Plazza | 8917362 |
 
-Their licenses ask for `designed by <author> from Flaticon` in the credits: About has it. The certificates of icons no longer used (Widget, Database by The Chohans Brand, Wrench and Hammer) stay in `docs/licenses/flaticon/`.
+Their licenses ask for `designed by <author> from Flaticon` in the credits: About has it. Home's icon is drawn in code (a rounded square with a heart-rate line), no file. The certificates of icons no longer used (Widget, Database by The Chohans Brand, Database by HideMaru, Wrench and Hammer) stay in `docs/licenses/flaticon/`.
 
 ## The mark
 

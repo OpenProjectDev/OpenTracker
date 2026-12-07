@@ -203,8 +203,9 @@ class _HeatCalendarState extends State<HeatCalendar> with SingleTickerProviderSt
           final holds = widget.toned ? b > 0 : v != null;
           final picked = d == widget.selected;
           final pick = widget.onPick;
-          // A day to come can be gone to as well (developer, 2026-12-01).
-          final pickable = pick != null && (holds || picked || !d.isBefore(today));
+          // Any day can be gone to, empty or not, past or to come
+          // (developer, 2026-12-06: an empty day is shown empty).
+          final pickable = pick != null;
           // Before anything was recorded, and untoned with nothing: faded.
           final nothing = widget.toned ? before != null && d.isBefore(before) : !holds;
           if (nothing && !pickable) {

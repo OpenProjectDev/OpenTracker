@@ -1,8 +1,8 @@
 // lib/app/nav_icons.dart
 // The bottom bar's icons. The four tabs are the developer's Flaticon icons
 // (nav_glyphs.g.dart, generated from tool/nav_icons/), each playing a short
-// animation on a tap, as OpenFinances's do (developer, 2026-12-02): Home's two
-// lights flash, Statistics' cuts move, the Journal carves a line and Settings
+// animation on a tap, as OpenFinances's do (developer, 2026-12-02): Home's
+// pulse is swept over by an erase bar like a monitor's (developer, 2026-12-06), Statistics' pieces sweep, the Journal carves a line and Settings
 // turns. At rest each is exactly the icon. The "+", from OpenFinances, tilts
 // when what it adds changes.
 
@@ -10,20 +10,23 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:opentracker/app/nav_glyphs.g.dart';
-import 'package:opentracker/app/theme.dart' show kBrandBlue, kStrongRed;
 
 /// A tab's glyph (a Path in a 1 x 1 box) and how it is fitted to its square:
 /// its ink fills the square by its longer side, centered, so no icon is drawn
 /// smaller by the margins its file happens to have.
 class NavGlyph {
-  NavGlyph(this.path) : ink = _tightBounds(path);
+  NavGlyph(this.path, {this.share = 1}) : ink = _tightBounds(path);
 
   final Path path;
+
+  /// How much of the square its longer side takes (a filled square reads
+  /// bigger than a ring of the same width).
+  final double share;
 
   /// The ink's bounds in the glyph's own units.
   final Rect ink;
 
-  double get _scale => 1 / math.max(ink.width, ink.height);
+  double get _scale => share / math.max(ink.width, ink.height);
 
   /// How much of the square's width the ink covers.
   double get inkShare => ink.width * _scale;
@@ -37,9 +40,12 @@ class NavGlyph {
       ..translate(-ink.center.dx, -ink.center.dy);
   }
 
+  /// Home's square's corner radius in its own 1 x 1 box.
+  static const double _homeRound = .24;
+
   /// The four tabs' glyphs, in tab order, built once.
   static final List<NavGlyph> tabs = [
-    NavGlyph(homeGlyph()),
+    NavGlyph(Path()..addRRect(RRect.fromRectXY(const Rect.fromLTWH(0, 0, 1, 1), _homeRound, _homeRound)), share: 1),
     NavGlyph(pieChartGlyph()),
     NavGlyph(journalGlyph()),
     NavGlyph(settingsGlyph()),
@@ -97,9 +103,9 @@ class NavTabIcon extends StatefulWidget {
 }
 
 class _NavTabIconState extends State<NavTabIcon> with SingleTickerProviderStateMixin, _PlaysOnBounce {
-  /// How long each plays: the lights three flashes, the ring a sweep in each piece,
+  /// How long each plays: the pulse's sweep, the ring a sweep in each piece,
   /// the line a slow carving, the shape its even turn (OpenFinances's gear's
-  /// speed: 120 degrees in 1.3 s).
+  /// speed: 120 degrees in 1.3 s; Home's two sweeps of 550 ms with 100 ms between).
   static const _durations = [1200, 1300, 2400, 1950];
 
   @override
@@ -141,35 +147,83 @@ class NavIconPainter extends CustomPainter {
   /// ends looking as it started.
   static const double turn = math.pi;
 
-  // ---- Home: "Database"; each light is a hole, a color flashes in it --------
+  // ---- Home: a rounded square with a pulse cut through it, edge to edge -----
 
-  /// The lights' centers and radius in the 64 px icon.
-  static const _top = Offset(45 / 64, 16 / 64), _bottom = Offset(45 / 64, 48 / 64);
-  static const double _lightR = 5 / 64;
-  // Orange, not green: it stands out from the blue as red does (OpenFinances's
-  // Budget lights).
-  static const _orange = Color(0xFFFF9800);
+  /// The pulse at rest, in the square's 1 x 1 box: flat, a small peak, a deep
+  /// trough, a tall peak, flat again. Its flats run past the square's sides.
+  static const _pulse = <Offset>[
+    Offset(-.1, .55),
+    Offset(.22, .55),
+    Offset(.34, .39),
+    Offset(.47, .73),
+    Offset(.62, .28),
+    Offset(.76, .55),
+    Offset(1.1, .55),
+  ];
 
-  /// [light], or blue on an icon near it in hue (a red or orange theme
-  /// color): a flash stands out from the icon it's on.
-  static Color _against(Color light, Color icon) {
-    final d = HSLColor.fromColor(icon);
-    if (d.saturation < .25 || d.lightness < .12 || d.lightness > .9) return light;
-    final gap = (d.hue - HSLColor.fromColor(light).hue).abs();
-    return math.min(gap, 360 - gap) < 50 ? kBrandBlue : light;
+  /// The other pulse a run turns it into: a dip first, then one tall peak.
+  static const _pulseOther = <Offset>[
+    Offset(-.1, .55),
+    Offset(.24, .55),
+    Offset(.36, .71),
+    Offset(.50, .28),
+    Offset(.64, .65),
+    Offset(.74, .55),
+    Offset(1.1, .55),
+  ];
+  static const double _lineW = .07;
+
+  /// The width of the gap a sweep carries across (a monitor's erase bar).
+  static const double _gapW = .3;
+
+  /// A run is a heartbeat's two beats (developer, 2026-12-06): the first
+  /// sweep turns the pulse into the other, a breath, then the second sweep
+  /// turns it back. Each sweep starts quick and gets much quicker.
+  static const double _sweepEnd = 550 / 1200, _sweepAgain = 650 / 1200;
+
+  static Path _line(List<Offset> points) {
+    final line = Path()..moveTo(points.first.dx, points.first.dy);
+    for (final o in points.skip(1)) {
+      line.lineTo(o.dx, o.dy);
+    }
+    return line;
   }
 
-  void _lights(Canvas canvas, Paint ink) {
+  static final Path _lineRest = _line(_pulse), _lineOther = _line(_pulseOther);
+
+  void _home(Canvas canvas, Paint ink) {
+    final cut = Paint()
+      ..blendMode = BlendMode.clear
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = _lineW
+      ..strokeJoin = StrokeJoin.round
+      ..strokeCap = StrokeCap.butt
+      ..isAntiAlias = true;
+    // Which sweep, how far along it (0 to 1, quickening), and what is ahead of
+    // and behind its gap.
+    final first = t < _sweepEnd;
+    final sweeping = t > 0 && t < 1 && (first || t >= _sweepAgain);
+    final u = first ? t / _sweepEnd : (t - _sweepAgain) / (1 - _sweepAgain);
+    final head = (.2 * u + .8 * u * u) * (1 + _gapW);
+    final ahead = first ? _lineRest : _lineOther, behind = first ? _lineOther : _lineRest;
+    final settled = t >= _sweepEnd && t < _sweepAgain ? _lineOther : _lineRest;
+
+    canvas.saveLayer(const Rect.fromLTWH(-.1, -.1, 1.2, 1.2), Paint());
     canvas.drawPath(glyph.path, ink);
-    // Three flashes in a row, a third of the time each: the top light red,
-    // the bottom one orange, the top one red again. On fast, held a moment,
-    // off a little slower.
-    final i = math.min(2, (t * 3).floor());
-    final u = t * 3 - i;
-    final level = u < .25 ? u / .25 : (u < .5 ? 1.0 : 1 - (u - .5) / .5);
-    final flash = _against(i == 1 ? _orange : kStrongRed, color).withValues(alpha: level);
-    // A hair wider than the hole: no rim of the background around it.
-    canvas.drawCircle(i == 1 ? _bottom : _top, _lightR + .004, Paint()..color = flash);
+    if (!sweeping) {
+      canvas.drawPath(settled, cut);
+    } else {
+      canvas
+        ..save()
+        ..clipRect(Rect.fromLTRB(head, -.2, 1.2, 1.2))
+        ..drawPath(ahead, cut)
+        ..restore()
+        ..save()
+        ..clipRect(Rect.fromLTRB(-.2, -.2, head - _gapW, 1.2))
+        ..drawPath(behind, cut)
+        ..restore();
+    }
+    canvas.restore();
   }
 
   // ---- Statistics: a ring cut in three; each piece is swept in ----------------
@@ -272,12 +326,12 @@ class NavIconPainter extends CustomPainter {
       ..isAntiAlias = true;
     canvas.save();
     glyph.fit(canvas, size.width);
-    if (t == 0 || tab == 3) {
+    if (tab == 0) {
+      _home(canvas, ink);
+    } else if (t == 0 || tab == 3) {
       canvas.drawPath(glyph.path, ink);
     } else {
       switch (tab) {
-        case 0:
-          _lights(canvas, ink);
         case 1:
           _pie(canvas, ink);
         default:

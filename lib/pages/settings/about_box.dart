@@ -66,7 +66,7 @@ class AboutBox extends StatelessWidget {
   /// icon is whose; for the record: Magnific: calendar, eraser, danger,
   /// pie chart (Statistics), calipers (the mark); Maxim Basinski Premium:
   /// check; Dave Gandy: down (the chevrons); ariefstudio: close; Anggara:
-  /// pencil; HideMaru: database (Home); Us and Up: notebook (Journal);
+  /// pencil; Us and Up: notebook (Journal);
   /// Graphics Plazza: settings (Settings); meaicon: percent; Md Tanvirul Haque: trash bin;
   /// KP Arts: undo; Icon Mart: add (the "+"); Google: palette; riajulislam:
   /// fingerprint, GitHub; Arkinasi: ruler and pencil (OpenDesign); gravisio:
@@ -81,7 +81,6 @@ class AboutBox extends StatelessWidget {
     'Dave Gandy',
     'ariefstudio',
     'Anggara',
-    'HideMaru',
     'Us and Up',
     'Graphics Plazza',
     'meaicon',

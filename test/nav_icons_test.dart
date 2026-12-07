@@ -2,7 +2,6 @@
 // icon itself, and the one animation of each starts and ends there.
 
 import 'dart:math' as math;
-import 'dart:typed_data';
 import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
@@ -23,8 +22,6 @@ Future<List<int>> _alpha(ui.Image image) async {
   final bytes = (await image.toByteData())!;
   return [for (var i = 3; i < bytes.lengthInBytes; i += 4) bytes.getUint8(i)];
 }
-
-Future<Uint8List> _pixels(ui.Image image) async => (await image.toByteData())!.buffer.asUint8List();
 
 Future<List<int>> _icon(int tab, double t, {Color color = _ink}) async =>
     _alpha(await _render((c) => NavIconPainter(NavGlyph.tabs[tab], tab, color, t).paint(c, const Size.square(_side))));
@@ -71,32 +68,32 @@ void main() {
     expect(_differ(rest, await _icon(1, .45)), greaterThan(300));
   });
 
-  test('Home: the top light flashes red, the bottom one orange', () async {
-    Future<List<int>> rgba(double t) async {
-      final img = await _render((c) => NavIconPainter(NavGlyph.tabs[0], 0, _ink, t).paint(c, const Size.square(_side)));
-      return (await _pixels(img)).toList();
-    }
-
+  test('Home: a pulse edge to edge; a run turns it into another and back, ending as it began', () async {
     final g = NavGlyph.tabs[0];
-    Offset at(Offset glyphPoint) => Offset(
-        _side / 2 + (glyphPoint.dx - g.ink.center.dx) * _side / math.max(g.ink.width, g.ink.height),
-        _side / 2 + (glyphPoint.dy - g.ink.center.dy) * _side / math.max(g.ink.width, g.ink.height));
-    List<int> pixel(List<int> p, Offset o) {
-      final i = (o.dy.round() * _side.toInt() + o.dx.round()) * 4;
-      return p.sublist(i, i + 4);
+    final unit = _side / math.max(g.ink.width, g.ink.height) * g.share;
+    int alphaAt(List<int> a, double glyphX, double glyphY) {
+      final x = (_side / 2 + (glyphX - g.ink.center.dx) * unit).round();
+      final y = (_side / 2 + (glyphY - g.ink.center.dy) * unit).round();
+      return a[y * _side.toInt() + x];
     }
 
-    final top = at(const Offset(45 / 64, 16 / 64)), bottom = at(const Offset(45 / 64, 48 / 64));
-    final first = pixel(await rgba(.14), top); // the top flash at its fullest
-    expect(first[0], greaterThan(200));
-    expect(first[1], lessThan(100));
-    expect(first[3], greaterThan(200));
-    final second = pixel(await rgba(.47), bottom); // the second, orange
-    expect(second[0], greaterThan(200));
-    expect(second[1], inInclusiveRange(120, 190));
-    // At rest both are holes.
-    expect(pixel(await rgba(0), top)[3], 0);
-    expect(pixel(await rgba(0), bottom)[3], 0);
+    final rest = await _icon(0, 0);
+    expect(alphaAt(rest, .5, .05), greaterThan(250), reason: 'the square is filled');
+    expect(alphaAt(rest, .1, .55), lessThan(5), reason: 'the flat reaches the edge');
+    expect(alphaAt(rest, .9, .55), lessThan(5));
+    expect(alphaAt(rest, .62, .3), lessThan(5), reason: 'the tall peak is cut');
+    expect(alphaAt(rest, .1, .4), greaterThan(250), reason: 'and nothing else');
+    // Between the two sweeps it is the other pulse: its peak is at .5, not .62.
+    final other = await _icon(0, .5);
+    expect(alphaAt(other, .5, .3), lessThan(5));
+    expect(alphaAt(other, .62, .3), greaterThan(250));
+    expect(_differ(rest, other), greaterThan(300));
+    // Mid-sweep a gap of whole square crosses it, the old and the new either side.
+    final mid = await _icon(0, .3);
+    expect(_differ(rest, mid), greaterThan(300));
+    expect(_differ(other, mid), greaterThan(300));
+    expect(alphaAt(mid, .1, .55), lessThan(5));
+    expect(_differ(rest, await _icon(0, 1)), lessThan(60), reason: 'back as it was');
   });
 
   test('Journal: a third line is carved to four fifths of the others, then fades', () async {

@@ -213,8 +213,11 @@ void main() {
     await goToTab(tester, kStatisticsTab);
     final provider = _provider(tester);
     final refs = [for (final t in provider.trackers) TrackerRef(tracker: t, entries: provider.entriesFor(t.id))];
-    final held = [for (final s in allSeries(refs)) if (s.module != null) s];
-    expect([for (final s in held) s.module!.id], ['kind', 'tm', 'speed', 'moves', 'pSets', 'pReps', 'sSets', 'sReps']);
+    final held = [for (final s in allSeries(refs)) if (s.module != null && s.option == null) s];
+    expect([for (final s in held) s.module!.id], ['kind', 'tm', 'speed', 'pSets', 'pReps', 'sSets', 'sReps'],
+        reason: "'moves' has no scores: it is only its options");
+    // A Choice is also its options, one series each (developer, 2026-12-06).
+    expect([for (final s in allSeries(refs)) if (s.option != null) s.option], contains('Treadmill'));
     final context = tester.element(find.byKey(const ValueKey('stats.graph')));
     expect(seriesLabel(context, held[2]), contains('Treadmill · Speed'));
     expect(tester.takeException(), isNull);

@@ -17,7 +17,6 @@ import re
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SOURCES = {
     # Dart name: (file, description for the comment)
-    'homeGlyph': ('database-hidemaru.svg', 'Home: "Database" by HideMaru'),
     'pieChartGlyph': ('pie-chart.svg', 'Statistics: "Pie chart" by Magnific'),
     'journalGlyph': ('notebook.svg', 'Journal: "Notebook" by Us and Up'),
     'settingsGlyph': ('settings.svg', 'Settings: "Settings" by Graphics Plazza'),

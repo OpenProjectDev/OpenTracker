@@ -109,7 +109,8 @@ void main() {
           final spans = spansBetween(span, addDays(today, -120), today);
           for (final s in allSeries(refs)) {
             final m = s.module;
-            if (m == null) continue;
+            // An option's series is its own count: see the next test.
+            if (m == null || s.option != null) continue;
             final values = seriesValues(s, refs, spans, now: today.add(const Duration(hours: 23)));
             for (var i = 0; i < spans.length; i++) {
               var whole = moduleAmount(refs.single.tracker, m, refs.single.entries, spans[i],
@@ -125,6 +126,38 @@ void main() {
         }
       }
       activeCalendar = AppCalendar.gregorian;
+    });
+
+    test("a Choice is one series per option, counting the entries that picked it; with no scores it has none of its own", () {
+      activeCalendar = AppCalendar.gregorian;
+      const who = ModuleDef(
+        id: 'w',
+        name: 'Who',
+        type: ModuleType.choice,
+        choices: [ChoiceOption('Mr X'), ChoiceOption('Mr Y'), ChoiceOption('Mr Z')],
+        multiSelect: true,
+      );
+      final weed = _tracker('wd', 'Weed', const [who, _fast]);
+      final refs = [
+        TrackerRef(tracker: weed, entries: [
+          _entry('1', 'wd', today.add(const Duration(hours: 8)), {'w': ['Mr X', 'Mr Y'], 'y': true}),
+          _entry('2', 'wd', today.add(const Duration(hours: 9)), {'w': ['Mr X'], 'y': true}),
+          _entry('3', 'wd', addDays(today, -1).add(const Duration(hours: 9)), {'w': ['Mr Z'], 'y': true}),
+        ]),
+      ];
+      final all = allSeries(refs);
+      expect([for (final s in all) if (s.ref != null && s.module?.id == 'w' && s.option == null) s], isEmpty,
+          reason: "the Choice's own series would only repeat the tracker's entries");
+      final options = {for (final s in all) if (s.option != null) s.option!: s};
+      expect(options.keys, ['Mr X', 'Mr Y', 'Mr Z']);
+      final spans = [(addDays(today, -1), today), (today, addDays(today, 1))];
+      expect(seriesValues(options['Mr X']!, refs, spans), [null, 2]);
+      expect(seriesValues(options['Mr Y']!, refs, spans), [null, 1]);
+      expect(seriesValues(options['Mr Z']!, refs, spans), [1, null]);
+      expect([for (final c in countedBy(options['Mr X']!, refs)) c.entry.id]..sort(), ['1', '2']);
+      // A pick kept from before the Choice was only its options: the tracker's entries.
+      expect(seriesById(refs)[const StatSeries().id], isNotNull);
+      expect(seriesById(refs)['m:wd:w']?.ref, isNotNull);
     });
 
     test('entries are counted by the day they are filed, misses left out', () {
@@ -446,6 +479,28 @@ void main() {
       await tester.pumpAndSettle();
       expect(appDay.value, isNull);
       expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('the calendar: any day can be picked, an empty one past or before the first entry too', (tester) async {
+      DateTime? picked;
+      await tester.pumpWidget(MaterialApp(
+        home: Scaffold(
+          body: HeatCalendar(
+            from: DateTime(2026, 5, 1),
+            to: DateTime(2026, 5, 31),
+            values: {DateTime(2026, 5, 20): 2},
+            calendar: AppCalendar.gregorian,
+            amount: (v) => '$v',
+            activeFrom: DateTime(2026, 5, 20),
+            onPick: (d) => picked = d,
+          ),
+        ),
+      ));
+      // Before the first entry, empty; and after it, empty.
+      await tester.tap(_key('heat_2026_5_3'));
+      expect(picked, DateTime(2026, 5, 3));
+      await tester.tap(_key('heat_2026_5_27'));
+      expect(picked, DateTime(2026, 5, 27));
     });
 
     testWidgets('the graph: up to three series, amounts as areas and counts as points; days, months, years',
